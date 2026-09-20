@@ -1,0 +1,13 @@
+[
+    {
+        "correct_shippings": 66686,
+        "shipping_errors": 33314,
+        "average_delay": -1092.5618270701495,
+        "worst_port": "shanghai",
+        "time": {
+            "started": "2026-09-16 07:27:18",
+            "finished": "2026-09-16 07:27:18",
+            "time_duration": "0:00:00.000134"
+        }
+    }
+]
