@@ -10,8 +10,8 @@ class Shippings:
     self.logger=Logger("shippings")
     self.shippings_data=[]
     self.shippings_errors=[]
-  def from_txt(self):
-    data=self.txt.load()
+  def from_txt(self,source):
+    data=self.txt.load(source)
     if data:
       shippings=[]
       for row in data:
@@ -46,12 +46,12 @@ class Shippings:
             continue
     else:
       return None
-  def to_csv(self):
+  def to_csv(self,path_destintion):
     if self.shippings_data:
       data=[]
       for row in self.shippings_data:
         data.append(row.to_dict())
-      self.csv.save(data)
+      self.csv.save(data,path_destintion)
       self.logger.shipping_logger.info("Data is save in csv")
       return data
     else:
