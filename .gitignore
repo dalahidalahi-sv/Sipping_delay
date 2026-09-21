@@ -3,3 +3,6 @@ __pycache__/
 venv/
 files_txt
 storage_files
+logs/
+errors_file
+*.log
