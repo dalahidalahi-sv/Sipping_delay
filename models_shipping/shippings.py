@@ -4,14 +4,14 @@ from model_shipping.shipping import Shipping,Port
 from config.logging_config import Logger
 class Shippings:
   def __init__(self,Jsonstorage,Csvstorage,Txtstorage):
-    self.json=Jsonstorage()
-    self.csv=Csvstorage()
-    self.txt=Txtstorage()
+    self.json=Jsonstorage
+    self.csv=Csvstorage
+    self.txt=Txtstorage
     self.logger=Logger("shippings")
     self.shippings_data=[]
     self.shippings_errors=[]
-  def from_txt(self,source):
-    data=self.txt.load(source)
+  def from_txt(self):
+    data=self.txt.load()
     if data:
       shippings=[]
       for row in data:
@@ -46,12 +46,12 @@ class Shippings:
             continue
     else:
       return None
-  def to_csv(self,path_destintion):
+  def to_csv(self):
     if self.shippings_data:
       data=[]
       for row in self.shippings_data:
         data.append(row.to_dict())
-      self.csv.save(data,path_destintion)
+      self.csv.save(data)
       self.logger.shipping_logger.info("Data is save in csv")
       return data
     else:
