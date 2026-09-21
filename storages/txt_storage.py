@@ -1,28 +1,26 @@
 from pathlib import Path 
 
 class Txtstorage:
-  path_txt=Path(__file__).resolve().parent.parent
-  txt_folder=path_txt/"files_txt"
-  txt_folder.mkdir(exist_ok=True)
   
-  txt_errors_folder=path_txt/"errors_file"
-  txt_errors_folder.mkdir(exist_ok=True)
-  file_errors=txt_errors_folder/"file_error.txt"
-  def __init__(self):
-    self.file_txt=Txtstorage.txt_folder
-    self.file_error=Txtstorage.file_errors
+  def __init__(self,source,destintion):
+    self.source=Path(source)
+    self.destintion=Path(destintion)
   def load(self):
-    if self.txt_folder.exists():
+    print("file test in class Textstorage: ",self.source)
+    print("self.destintion: ",self.destintion)
+    if self.source.exists():
       shippings=[]
-      for row in self.txt_folder.rglob("*.txt"):
+      for row in self.source.rglob("*.txt"):
+        print("file from rglob: ",row)
         with open(row,"r",encoding="utf-8") as f:
           for line in f:
             shippings.append(line)
       return shippings
     else:
-      print("sory we can help you ")
+      print(f"file {self.source} is not exists")
       return []
-
   def append_shipping(self,data):
-    with open(self.file_errors,"a",encoding="utf-8") as f:
+    if not self.destintion.exists():
+      self.destintion.mkdir(parents=True,exist_ok=True)
+    with open(self.destintion/"errors_shippings_file.txt","a",encoding="utf-8") as f:
       f.write(f"{data}\n")
