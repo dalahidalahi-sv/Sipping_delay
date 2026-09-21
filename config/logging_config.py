@@ -29,15 +29,3 @@ class Logger:
     if not self.shipping_logger.handlers:
       self.shipping_logger.addHandler(rotate_handler)
       self.shipping_logger.addHandler(screen_handler)
-
-
-
-# logger_shipping=Logger("shipping")
-# logger_shipping.create_logger()
-# logger_shipping.shipping_logger.info("hello operation is ssecesasfule")
-# while True:
-#   try:
-#     number=int(input("enter you age: "))
-#     break
-#   except ValueError:
-#     logger_shipping.shipping_logger.error("shipping_logger")
