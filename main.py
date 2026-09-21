@@ -18,8 +18,8 @@ parser.add_argument(
   help="destintion for put file csv after Analysis"
 )
 args=parser.parse_args()
-shipping=Shippings(Jsonstorage,Csvstorage,Txtstorage)
-data=shipping.from_txt(args.source)
+shipping=Shippings(Jsonstorage(args.destintion),Csvstorage(args.destintion),Txtstorage(args.source,args.destintion))
+data=shipping.from_txt()
 shipping.data_change(data)
-data=shipping.to_csv(args.destintion)
+data=shipping.to_csv()
 shipping.load_csv(data)
