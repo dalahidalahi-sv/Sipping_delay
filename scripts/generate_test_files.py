@@ -65,7 +65,7 @@ def generate_files(total_row=100_000,file_count=10):
         file.write(line + "\n")
       print(f"file was created {file_id+1}.txt")
 if __name__=="__main__":
-  TOTAL_ROW=100_000
+  TOTAL_ROW=1000
   FILE_COUNT=10
   generate_files(TOTAL_ROW,FILE_COUNT)
   print("All file is created")
