@@ -21,7 +21,7 @@ class Shippings:
     else:
       None
   def data_change(self,shippings):
-    self.logger.shipping_logger.info("start change data")
+    self.logger.shipping_logger.info("Started Analysing Data")
     if shippings:
         for row in shippings:
           shipping_id="UNKNOWN"

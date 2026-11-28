@@ -13,12 +13,12 @@ parser.add_argument(
   help="source file txt to Analysis data"
 )
 parser.add_argument(
-  "destintion",
+  "destination",
   type=str,
-  help="destintion for put file csv after Analysis"
+  help="destination for put file csv after Analysis"
 )
 args=parser.parse_args()
-shipping=Shippings(Jsonstorage(args.destintion),Csvstorage(args.destintion),Txtstorage(args.source,args.destintion))
+shipping=Shippings(Jsonstorage(args.destination),Csvstorage(args.destination),Txtstorage(args.source,args.destination))
 data=shipping.from_txt()
 shipping.data_change(data)
 data=shipping.to_csv()

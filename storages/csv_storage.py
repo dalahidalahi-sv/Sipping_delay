@@ -2,12 +2,12 @@ from pathlib import Path
 import csv
 
 class Csvstorage:
-  def __init__(self,destintion):
-    self.destintion=Path(destintion)
+  def __init__(self,destination):
+    self.destination=Path(destination)
   def load(self):
-    if self.destintion.exists():
+    if self.destination.exists():
       data=[]
-      for file in self.destintion.rglob("*.csv"):
+      for file in self.destination.rglob("*.csv"):
         with open(file,"r",encoding="utf-8") as f:
           reader=csv.DictReader(f)
           for line in reader:
@@ -16,9 +16,9 @@ class Csvstorage:
     else:
       return
   def save(self,data):
-    if not self.destintion.exists:
-      destintion.mkdir(parents=True,exist_ok=True)
-    with open(self.destintion/"shipping_file.csv","w",newline="",encoding="utf-8") as f:
+    if not self.destination.exists():
+      self.destination.mkdir(parents=True,exist_ok=True)
+    with open(self.destination/"shipping_file.csv","w",newline="",encoding="utf-8") as f:
       writer=csv.DictWriter(f,fieldnames=["shipping_id","port","departure_date","expected_date","date_arrival","delay_duration","delay_status"])
 
       writer.writeheader()
